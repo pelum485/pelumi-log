@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>Pelumi Logs | Digital Marketplace</title>
+<meta name="description" content="Welcome to Pelumi Logs, your trusted digital marketplace for digital products and services.">
+
+<style>
+:root {
+  --bg: #0d1222;
+  --panel: #171e35;
+  --panel2: #202943;
+  --purple: #7865ff;
+  --blue: #3988ff;
+  --teal: #23c6bd;
+  --white: #f7f8ff;
+  --muted: #aab3ca;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(13,18,34,.96);
+  border-bottom: 1px solid #29324c;
+}
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--teal); }
+nav { display: flex; gap: 23px; align-items: center; }
+nav a { color: var(--muted); font-size: 14px; }
+nav a:hover { color: white; }
+.nav-btn, .primary {
+  background: linear-gradient(110deg,var(--purple),var(--blue));
+  padding: 12px 19px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: white;
+}
+.menu { display: none; background: none; border: 0; color: white; font-size: 27px; }
+.hero {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 22px 55px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(39px,6vw,65px); line-height: 1.08; margin: 18px 0; }
+.hero p { color: var(--muted); font-size: 17px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+.secondary {
+  border: 1px solid #59627c;
+  border-radius: 12px;
+  padding: 12px 19px;
+  color: white;
+}
+.hero-art {
+  min-height: 280px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 75% 25%,#4d43b8 0,transparent 35%),
+    radial-gradient(circle at 20% 80%,#087f91 0,transparent 40%),
+    linear-gradient(145deg,#202a54,#171d39);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px;
+}
+.hero-art .symbol { font-size: 85px; }
+.hero-art h2 { margin: 5px 0; font-size: 25px; }
+.hero-art p { font-size: 14px; }
+.trust-strip {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid #29334f;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  text-align: center;
+  gap: 12px;
+}
+.trust-strip strong { display: block; margin-bottom: 6px; }
+.trust-strip small { color: var(--muted); }
+section { max-width: 1150px; margin: auto; padding: 45px 22px; }
+.section-heading { margin-bottom: 25px; }
+.section-heading h2 { font-size: 29px; margin: 0 0 9px; }
+.section-heading p { color: var(--muted); line-height: 1.6; }
+.search-box {
+  display: flex;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid #35405d;
+  border-radius: 15px;
+  padding: 10px;
+  margin: 25px 0;
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  padding: 10px;
+  font-size: 15px;
+}
+.search-box button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--purple);
+  color: white;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+.category {
+  background: var(--panel);
+  border: 1px solid #29334f;
+  border-radius: 17px;
+  padding: 23px 17px;
+  transition: .2s;
+}
+.category:hover { transform: translateY(-4px); border-color: var(--purple); }
+.category .emoji { font-size: 29px; display: block; margin-bottom: 13px; }
+.category strong { display: block; margin-bottom: 7px; }
+.category small { color: var(--muted); line-height: 1.5; }
+.product-area {
+  background: #121a30;
+  border-top: 1px solid #28334e;
+  border-bottom: 1px solid #28334e;
+}
+.empty-products {
+  background: var(--panel);
+  border: 1px dashed #59627c;
+  padding: 35px 20px;
+  text-align: center;
+  border-radius: 17px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.empty-products strong { color: white; display: block; font-size: 19px; margin-bottom: 8px; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.info-card {
+  padding: 23px;
+  background: var(--panel);
+  border-radius: 16px;
+  border: 1px solid #29334f;
+}
+.info-card .emoji { font-size: 27px; }
+.info-card p { color: var(--muted); line-height: 1.7; font-size: 14px; }
+.activity {
+  background: linear-gradient(110deg,#20264b,#172e43);
+  border: 1px solid #34446a;
+  border-radius: 19px;
+  padding: 25px;
+}
+.activity p { color: var(--muted); line-height: 1.6; }
+.activity .status { color: var(--teal); font-size: 13px; font-weight: bold; }
+.support {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 20;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(140deg,var(--purple),var(--blue));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 5px 25px #655aff66;
+}
+footer {
+  background: #090e1c;
+  border-top: 1px solid #29334f;
+  padding: 40px 22px;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+}
+footer p, footer a { color: var(--muted); font-size: 14px; line-height: 1.9; }
+footer h3 { margin-top: 0; }
+.copyright {
+  max-width: 1100px;
+  margin: 25px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #29334f;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width:750px) {
+  nav { display: none; }
+  .menu { display: block; }
+  nav.open {
+    display: flex;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: #121a30;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .hero-art { min-height: 210px; }
+  .trust-strip { margin: 0 15px 20px; }
+  .categories { grid-template-columns: repeat(2,1fr); }
+  .info-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:420px) {
+  .trust-strip { grid-template-columns: 1fr; text-align: left; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#">PELUMI<span> LOGS</span></a>
+    <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#support">Support</a>
+      <a class="nav-btn" href="#account">Sign in / Register</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div>
+      <div class="eyebrow">YOUR DIGITAL MARKETPLACE</div>
+      <h1>Everything Digital. <span style="color:#8c80ff">Made Simple.</span></h1>
+      <p>
+        Discover digital products and useful online services in one place.
+        Browse, search, place your order and manage your purchases through
+        your Pelumi Logs account.
+      </p>
+      <div class="hero-actions">
+        <a class="primary" href="#shop">Explore Marketplace →</a>
+        <a class="secondary" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div>
+        <div class="symbol">✦</div>
+        <h2>PELUMI LOGS</h2>
+        <p>A smarter way to shop digital.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div><strong>🔒 Secure shopping</strong><small>Designed with customer safety in mind</small></div>
+    <div><strong>⚡ Digital convenience</strong><small>Simple ordering and delivery process</small></div>
+    <div><strong>🎧 Customer support</strong><small>Help when you need it</small></div>
+  </div>
+
+  <section id="categories">
+    <div class="section-heading">
+      <div class="eyebrow">EXPLORE OUR STORE</div>
+      <h2>Find what you need</h2>
+      <p>Explore our marketplace by category. More products will be added as our store grows.</p>
+    </div>
+
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search digital products and services...">
+      <button onclick="searchStore()">Search</button>
+    </div>
+
+    <div class="categories" id="categoryList">
+      <a class="category" href="#shop">
+        <span class="emoji">📱</span>
+        <strong>Digital Products</strong>
+        <small>Browse available digital goods.</small>
+      </a>
+      <a class="category" href="#shop">
+        <span class="emoji">💻</span>
+        <strong>Software & Apps</strong>
+        <small>Useful tools and app services.</small>
+      </a>
+      <a class="category" href="#shop">
+        <span class="emoji">🔐</span>
+        <strong>VPN & Privacy</strong>
+        <small>Digital privacy products and services.</small>
+      </a>
+      <a class="category" href="#shop">
+        <span class="emoji">🎟️</span>
+        <strong>Subscriptions</strong>
+        <small>Eligible digital subscription products.</small>
+      </a>
+    </div>
+  </section>
+
+  <div class="product-area" id="shop">
+    <section>
+      <div class="section-heading">
+        <div class="eyebrow">THE MARKETPLACE</div>
+        <h2>Available products</h2>
+        <p>Our product catalogue will display available items, descriptions, prices and stock here.</p>
+      </div>
+      <div class="empty-products" id="productResults">
+        <strong>Our store is being prepared.</strong>
+        Product listings will appear here when they have been added and approved.
+      </div>
+    </section>
+  </div>
+
+  <section id="how">
+    <div class="section-heading">
+      <div class="eyebrow">SHOP WITH CONFIDENCE</div>
+      <h2>How Pelumi Logs works</h2>
+      <p>A clear process from browsing to receiving your digital purchase.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="emoji">🔎</div>
+        <h3>1. Browse</h3>
+        <p>Search the catalogue and check product details before ordering.</p>
+      </div>
+      <div class="info-card">
+        <div class="emoji">💳</div>
+        <h3>2. Pay securely</h3>
+        <p>Choose an available payment method and complete checkout.</p>
+      </div>
+      <div class="info-card">
+        <div class="emoji">📦</div>
+        <h3>3. Receive your order</h3>
+        <p>Access your order and eligible digital delivery through your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="activity">
+      <div class="status">● VERIFIED ORDER UPDATES</div>
+      <h2>Marketplace activity</h2>
+      <p id="activityText">
+        Genuine completed purchases will appear here when live order tracking is connected.
+        We do not display invented customer purchases.
+      </p>
+    </div>
+  </section>
+
+  <section id="account">
+    <div class="activity">
+      <h2>Your Pelumi Logs account</h2>
+      <p>Customer registration, sign-in, wallet, order history and account management will be connected in the next development stage.</p>
+      <a class="primary" href="#support">Get help with your account</a>
+    </div>
+  </section>
+</main>
+
+<footer id="support">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="#">PELUMI<span> LOGS</span></a>
+      <p>Your digital marketplace. Simple shopping, clear information and helpful customer support.</p>
+    </div>
+    <div>
+      <h3>Marketplace</h3>
+      <p><a href="#categories">Browse categories</a><br>
+      <a href="#shop">Shop products</a><br>
+      <a href="#how">How it works</a></p>
+    </div>
+    <div>
+      <h3>Customer care</h3>
+      <p>Need assistance? Our customer support contact details will be added before launch.</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Pelumi Logs. All rights reserved.</div>
+</footer>
+
+<a class="support" href="#support" aria-label="Customer support" title="Customer support">🎧</a>
+
+<script>
+function searchStore() {
+  const query = document.getElementById('searchInput').value.trim();
+  const results = document.getElementById('productResults');
+  if (!query) {
+    results.innerHTML = '<strong>What are you looking for?</strong>Enter a product or service name in the search box.';
+    return;
+  }
+  results.innerHTML = '<strong>Catalogue coming soon</strong>We will search available products for: ' +
+    query.replace(/[&<>"']/g, '') +
+    '. Product search will be connected to the live catalogue.';
+}
+document.getElementById('searchInput').addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') searchStore();
+});
+</script>
+</body>
+</html>
